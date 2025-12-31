@@ -1,0 +1,65 @@
+package main
+
+import (
+	"fmt"
+)
+
+func main() {
+	fmt.Println("Welcome to Simple CLI Calculator")
+
+	var option int
+	result := 0.0
+	var number1, number2 float64
+
+	for true {
+		fmt.Println("\n1. Addition\n2. Subtraction\n3. Multiplication\n4. Division\n5. Exit")
+		fmt.Print("Select an option : ")
+
+		if _, err := fmt.Scanln(&option); err != nil {
+			fmt.Println("Invalid Option!!")
+			continue
+		}
+
+		if option <= 0 || option > 5 {
+			fmt.Println("Invalid Option!!")
+		}
+
+		if option == 5 {
+			break
+		}
+		fmt.Print("Enter the first number : ")
+		if _, err := fmt.Scanln(&number1); err != nil {
+			fmt.Println("Invalid Number !")
+			continue
+		}
+		fmt.Print("Enter the second number : ")
+		if _, err := fmt.Scanln(&number2); err != nil {
+			fmt.Println("Invalid Number !")
+			continue
+		}
+
+		if option == 4 && number2 == 0 {
+			fmt.Println("Cannot divide by Zero!")
+			continue
+		}
+
+		switch option {
+		case 1:
+			result = number1 + number2
+			fmt.Printf("%g + %g = %g\n", number1, number2, result)
+		case 2:
+			result = number1 - number2
+			fmt.Printf("%g - %g = %g\n", number1, number2, result)
+		case 3:
+			result = number1 * number2
+			fmt.Printf("%g * %g = %g\n", number1, number2, result)
+		case 4:
+			result = number1 / number2
+			fmt.Printf("%g / %g = %g\n", number1, number2, result)
+		default:
+
+		}
+
+	}
+	fmt.Println("It is What it is :)")
+}
